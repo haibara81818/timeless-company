@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>拾光伴 · 让老人有事做，有人陪</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#C2560E" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="拾光伴" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">拾光伴</span>
+    <span class="brand-sub">有事做，有人陪</span>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="elder">老人端</button>
+    <button class="tab" data-view="family">子女端</button>
+    <button class="tab" data-view="console">调度台</button>
+    <button class="tab" data-view="about">关于</button>
+  </nav>
+
+  <div class="demo-controls">
+    <button id="btnDemo" class="btn ghost">▶ 播放演示</button>
+    <button id="btnReset" class="btn ghost">重置</button>
+    <button id="btnVoice" class="btn ghost" title="语音播报">🔊 语音</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= 老人端 ================= -->
+  <section id="view-elder" class="view active">
+    <div class="tablet">
+      <div class="tablet-status">
+        <span id="elderClock">20:30</span>
+        <span class="weather" id="elderWeather">多云 18°C · 湿度 72%</span>
+        <span id="elderDay">第 1 天</span>
+      </div>
+
+      <div class="elder-stage">
+        <div class="stage-row">
+        <div class="fox-wrap">
+          <img src="assets/kanshan.svg" alt="看山" class="fox" id="elderFox" />
+          <div class="fox-name">看山</div>
+        </div>
+
+        <div class="bubble" id="elderBubble">
+          奶奶，我在这儿。
+        </div>
+        </div>
+        <div class="said hidden" id="saidLine"></div>
+      </div>
+
+      <div class="task-card hidden" id="taskCard">
+        <div class="task-head">
+          <span class="task-tag" id="taskLevel">今天 20 分钟</span>
+          <span class="task-place" id="taskPlace">楼下桂花树</span>
+        </div>
+        <h2 id="taskTitle">下楼摘槐花</h2>
+        <p class="task-detail" id="taskDetail">带个塑料袋，够得着就摘，够不着就看看。</p>
+        <div class="task-actions" id="taskActions">
+          <button class="btn big primary" id="btnAccept">好</button>
+          <button class="btn big" id="btnSwitch">换一个</button>
+        </div>
+        <div class="task-actions hidden" id="doneActions">
+          <button class="btn big primary" id="btnDone">做完了</button>
+        </div>
+      </div>
+
+      <button class="voice-fab" id="voiceBtn" title="说句话">🎙</button>
+      <button class="say-toggle" id="sayToggle" title="打字">⌨</button>
+
+      <div class="say-bar hidden" id="sayBar">
+        <input id="sayInput" placeholder="帮她打一句：腿有点疼 / 想吃折耳根 / 想小敏了" />
+        <button class="btn" id="saySend">说</button>
+      </div>
+
+      <div class="voice-overlay hidden" id="voiceOverlay">
+        <div class="voice-panel">
+          <div class="voice-state" id="voiceState">我在听…</div>
+          <div class="voice-meter"><i id="voiceMeter"></i></div>
+          <div class="voice-note">语音只用于这一次识别，不保存</div>
+          <button class="btn" id="voiceStop">说完了</button>
+        </div>
+      </div>
+
+      <div class="elder-foot">
+        <div class="memory" id="memoryStrip"></div>
+        <div class="listen-hint" id="listenHint">我在听</div>
+        <button class="llm-badge" id="llmBadge" title="点击连接大模型">连接模型</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 子女端 ================= -->
+  <section id="view-family" class="view">
+    <div class="phone">
+      <div class="phone-top">
+        <span>小敏 <button class="cg-open" id="cgOpen" title="切换家庭码">家庭码</button></span>
+        <span class="phone-time">周日 21:04</span>
+      </div>
+
+      <div class="today-card" id="familyToday">今天还没有出门</div>
+
+      <div class="mood-line" id="familyMood">这周和平时差不多</div>
+
+      <div class="chat" id="familyChat">
+        <div class="msg system">看山 · 今日陪伴</div>
+        <div class="msg left">她提了两次，想给你打电话。</div>
+      </div>
+
+      <div class="weekly" id="weeklyReport">
+        <h3>妈妈这一周</h3>
+        <div class="weekly-row"><span>步数</span><b id="wSteps">12,000</b><i>比上周多 3000</i></div>
+        <div class="weekly-row"><span>出门</span><b id="wOutings">2 次</b><i>楼下、菜市场</i></div>
+        <div class="weekly-row"><span>聊天</span><b id="wTalk">4 次</b><i>每次 6 分钟</i></div>
+        <div class="weekly-row"><span>血压</span><b id="wBp">128 / 78</b><i>周二偏高，后来正常</i></div>
+        <p class="weekly-note">不报告屏幕时长。想说的事，她会自己说。</p>
+
+        <button class="link-btn" id="toSync">家庭同步：换一台设备也能看 →</button>
+
+        <div class="family-add">
+          <input id="familyStory" placeholder="补充一句妈妈的故事，下次她会聊起…" />
+          <button class="btn" id="familyStoryAdd">添加</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 调度台 ================= -->
+  <section id="view-console" class="view">
+    <div class="console-grid">
+
+      <div class="panel">
+        <h3>提议分</h3>
+        <div class="score-total">
+          <span id="scoreValue">0.00</span>
+          <span class="score-threshold">阈值 0.50</span>
+        </div>
+        <div class="bars" id="scoreBars"></div>
+        <p class="panel-note">分数过线才开口；一天最多三次。</p>
+
+        <details class="how">
+          <summary>这个分怎么算的？</summary>
+          <div class="how-body">
+            <p class="how-formula">总分 = 0.28×无聊 + 0.22×情感 + 0.18×可行 + 0.12×新鲜 + 0.15×健康 + 0.10×情绪 − 0.30×打扰</p>
+            <table class="how-table">
+              <tr><td>无聊度</td><td>(连续刷屏分钟 − 10) ÷ 50</td></tr>
+              <tr><td>情感权重</td><td>0.35 + 0.12 × 几天没和子女通话</td></tr>
+              <tr><td>可行性</td><td>1 − 0.15(腿疼) − 0.20(太晚) − 0.25(血压≥140) − 0.15(情绪低)</td></tr>
+              <tr><td>新鲜度</td><td>1 − 0.18 × 本周出门次数</td></tr>
+              <tr><td>健康收益</td><td>(3000 − 今日步数) ÷ 3000</td></tr>
+              <tr><td>当前情绪</td><td>情绪低 0.95 / 有点累 0.70 / 平常 0.30 / 精神不错 0.10</td></tr>
+              <tr><td>打扰成本</td><td>今日开口次数 × 0.12 + 被拒次数 × 0.08</td></tr>
+            </table>
+            <p class="how-note">所有分项都裁到 0–1；总分过 0.50 才开口。情绪低时“更该陪”但“更难出门”，两个方向同时生效。</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <h3>退让阶梯</h3>
+        <ul class="ladder" id="ladder"></ul>
+        <p class="panel-note">一次只降一级，由头不变，降到 L0 当天不再提。</p>
+      </div>
+
+      <div class="panel">
+        <h3>老乡地图</h3>
+        <div class="map" id="map">
+          <div class="map-grid"></div>
+          <div class="map-path"></div>
+        </div>
+        <p class="panel-note" id="mapNote">三个步行 15 分钟内、有熟悉感的地方。</p>
+        <ul class="activity-list" id="activityList"></ul>
+      </div>
+
+      <div class="panel">
+        <h3>状态输入</h3>
+        <label class="slider">
+          <span>今日步数 <b id="vSteps">1800</b></span>
+          <input type="range" id="inSteps" min="0" max="6000" step="50" value="1800" />
+        </label>
+        <label class="slider">
+          <span>昨夜睡眠 <b id="vSleep">6.5 h</b></span>
+          <input type="range" id="inSleep" min="3" max="10" step="0.1" value="6.5" />
+        </label>
+        <label class="slider">
+          <span>收缩压 <b id="vBp">128</b></span>
+          <input type="range" id="inBp" min="100" max="170" step="1" value="128" />
+        </label>
+        <div class="proactive">
+          <button class="btn" id="proactiveBtn">开启主动模式</button>
+          <span class="proactive-hint" id="proactiveHint">每 20 秒评估一次，过线才开口</span>
+        </div>
+
+        <div class="state-mood">
+          <span>当前情绪</span>
+          <b id="moodState">平常</b>
+        </div>
+        <p class="panel-note">只用来决定“今天提议什么”，不评分、不排名。情绪来自语音感知，影响“该不该陪”和“能不能出门”。</p>
+      </div>
+
+      <div class="panel log-panel">
+        <h3>事件流</h3>
+        <ul class="log" id="log"></ul>
+      </div>
+
+      <div class="panel mood-panel">
+        <h3>情绪趋势 <span class="mood-sub">本地 · 个体基线</span></h3>
+        <div class="mood-now" id="moodNow">还没有记录</div>
+        <div class="mood-bars" id="moodBars"></div>
+        <button class="btn" id="moodTry">试一次（模拟）</button>
+        <p class="panel-note">比的是她自己的基线：音高、语速、停顿。只报趋势，不做诊断。</p>
+      </div>
+
+      <div class="panel topic-panel">
+        <h3>她爱聊什么 <span class="mood-sub">按记忆推算</span></h3>
+        <div class="topic-bars" id="topicBars"></div>
+        <button class="btn" id="topicSay">让看山聊这个</button>
+        <p class="panel-note">兴趣来自她的原话与锚点；越聊越准，冷门话题会被降权。</p>
+      </div>
+
+      <div class="panel hot-panel">
+        <h3>今日热榜 <span class="mood-sub" id="hotSource">知乎 · 快照</span></h3>
+        <ul class="hot-list" id="hotList"></ul>
+        <p class="panel-note">只取能聊得起来的：事故、伤亡、诈骗类内容不进候选。</p>
+      </div>
+
+      <div class="panel memory-panel">
+        <h3>长期记忆</h3>
+        <div class="mem-input">
+          <input id="memInput" placeholder="她刚说：腿有点疼 / 想吃折耳根 / 想小敏了" />
+          <button class="btn" id="memAdd">记一条</button>
+        </div>
+        <div class="mem-input anchor-row">
+          <input id="anchorInput" placeholder="写一句她的故事：老家院子里种了十几盆栀子花" />
+          <select id="anchorWho"><option>她本人</option><option>女儿</option></select>
+          <button class="btn" id="anchorAdd">记故事</button>
+          <button class="btn ghost" id="anchorAsk">让看山问一句</button>
+        </div>
+        <ul class="mem-list" id="memList"></ul>
+        <p class="panel-note">每条记忆都带来源与时间，可删除；生成时只取最近最相关的 8 条，避免编造。</p>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ================= 关于 ================= -->
+  <section id="view-about" class="view">
+    <div class="about">
+      <h1>拾光伴</h1>
+      <p class="lead">不劝老人放下手机，给他一件更想做的事。</p>
+
+      <div class="about-grid">
+        <div>
+          <h3>它解决什么</h3>
+          <p>随迁老人离开了熟悉的地方，留守老人失去了还在的人。短视频不是敌人，它只是没事可做时唯一伸手可及的东西。</p>
+        </div>
+        <div>
+          <h3>它怎么做</h3>
+          <p>先判断该不该开口，再把事情说得足够小，最后把人送到门口，然后离开。</p>
+        </div>
+        <div>
+          <h3>它不做什么</h3>
+          <p>不向子女告状，不替老人做决定，不做医疗诊断，不公开同乡标签。</p>
+        </div>
+      </div>
+
+      <div class="formula">
+        <code>提议分 = 0.28×无聊度 + 0.22×情感权重 + 0.18×可行性<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; + 0.12×新鲜度 + 0.15×健康收益 − 0.30×打扰成本</code>
+      </div>
+
+      <div class="tts-demo">
+        <button class="btn" id="ttsTry">🔊 试听看山的声音</button>
+        <select id="ttsVoice" class="tts-voice">
+          <option value="zh-CN-XiaoxiaoNeural">晓晓（温和女声）</option>
+          <option value="zh-CN-XiaoyiNeural">晓伊（更甜）</option>
+          <option value="zh-CN-YunxiNeural">云希（年轻男声）</option>
+          <option value="zh-CN-YunjianNeural">云健（沉稳男声）</option>
+        </select>
+        <span class="tts-info" id="ttsInfo"></span>
+      </div>
+
+
+      <div class="panel sync-panel">
+        <h3>家庭同步</h3>
+        <p class="panel-note">把记忆存到云端，换设备输同一个码就能接上。码丢了找不回，别写在纸上随手放。</p>
+        <div class="sync-row">
+          <input id="syncCode" placeholder="8 位家庭码，例如 k7m2pq9x" />
+          <button class="btn" id="syncGen">生成</button>
+          <button class="btn primary" id="syncConnect">连接</button>
+          <button class="btn" id="syncNow">立即同步</button>
+        </div>
+        <div class="sync-status" id="syncStatus">未启用</div>
+      </div>
+
+      <p class="credit">
+        数据默认保存在本机；启用「家庭同步」后会上传到云端，只有你的家庭码能读取。<br />
+        刘看山形象版权归知乎所有，本 Demo 仅用于本次黑客松展示。<br />
+支持添加到主屏幕，全屏运行（PWA），断网也能打开。
+      </p>
+    </div>
+  </section>
+</main>
+
+<div class="narration hidden" id="narration">
+  <span class="narration-dot"></span>
+  <span id="narrationText"></span>
+</div>
+
+
+<div class="onboard hidden" id="onboard">
+  <div class="onboard-card">
+    <p class="onboard-kicker">第一次见面</p>
+    <h2>先记下几件事</h2>
+    <p class="onboard-tip">家人用手机输下面这个码，就能看到您的近况。码只有这一次，记不住就拍下来。</p>
+    <div class="onboard-code" id="obCode">--------</div>
+    <div class="onboard-q">
+      <label>怎么称呼您<input id="obName" placeholder="王秀兰" /></label>
+      <label>身体上要留意什么<input id="obHealth" placeholder="腿有点疼，血压偏高" /></label>
+      <label>平时喜欢做什么<input id="obLike" placeholder="听戏、种花、去菜市场" /></label>
+    </div>
+    <div class="onboard-actions">
+      <button class="btn primary" id="obStart">开始</button>
+      <button class="btn" id="obSkip">先看看</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask hidden" id="childGate">
+  <div class="modal">
+    <div class="modal-head"><h3>输入家庭码</h3><button class="modal-x" id="cgClose">×</button></div>
+    <p class="modal-tip">老人端「第一次见面」时生成的 8 位码。输入后，这台设备就能看到她的记忆与近况。</p>
+    <label class="field"><span>家庭码</span><input id="cgCode" placeholder="例如 k7m2pq9x" /></label>
+    <div class="modal-actions">
+      <button class="btn primary" id="cgConnect">连接</button>
+      <button class="btn" id="cgSkip">先看看</button>
+    </div>
+    <div class="modal-status" id="cgStatus"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/hot.js"></script>
+<script src="js/topics.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/asr.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/tts.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {});
+    });
+  }
+</script>
+
+  <div class="modal-mask hidden" id="llmModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>连接大模型</h3>
+        <button class="modal-x" id="llmClose">×</button>
+      </div>
+      <p class="modal-tip">Key 只保存在本机浏览器，不会上传。公共电脑用完请点「清除」。<br />DeepSeek Key 在 platform.deepseek.com 申请；本地 Ollama 不需要 Key。</p>
+
+      <label class="field">
+        <span>服务商</span>
+        <select id="llmProvider">
+          <option value="deepseek">DeepSeek（云端）</option>
+          <option value="ollama">本地 Ollama</option>
+          <option value="custom">自定义（OpenAI 兼容）</option>
+          <option value="proxy">站点自带代理</option>
+        </select>
+      </label>
+      <label class="field"><span>接口地址</span><input id="llmBase" placeholder="https://api.deepseek.com/chat/completions" /></label>
+      <label class="field" id="llmModelField"><span>模型名</span><input id="llmModel" placeholder="deepseek-chat" /></label>
+      <label class="field" id="llmKeyField"><span>API Key</span><input id="llmKey" type="password" placeholder="sk-..." /></label>
+
+      <div class="modal-actions">
+        <button class="btn primary" id="llmSave">保存并启用</button>
+        <button class="btn" id="llmTest">测试连接</button>
+        <button class="btn" id="llmDiag">诊断</button>
+        <button class="btn ghost" id="llmClear">清除</button>
+      </div>
+      <div class="modal-status" id="llmStatus"></div>
+    </div>
+  </div>
+
+  <script src="js/demo_script.js"></script>
+  <script src="js/pi_bridge.js"></script>
+</body>
+</html>
+
+
+

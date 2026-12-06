@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EDF2F7"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="112" cy="214" rx="64" ry="8" fill="#000" opacity="0.05"/>
+
+  <!-- 短尾巴 -->
+  <path d="M74 192 C 58 192, 48 180, 50 167 C 51 159, 60 158, 61 167 C 62 177, 70 182, 78 182 Z"
+        fill="#FFFFFF" stroke="#B9C7D6" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- 身体 -->
+  <path d="M72 202 C 62 186, 62 168, 78 160 C 96 151, 126 150, 142 162
+           C 156 172, 158 190, 150 202 C 128 210, 96 210, 72 202 Z"
+        fill="url(#fur)" stroke="#B9C7D6" stroke-width="2.4"/>
+
+  <!-- 腿 -->
+  <g stroke="#B9C7D6" stroke-width="9" stroke-linecap="round">
+    <path d="M84 202 L84 211"/>
+    <path d="M104 205 L104 212"/>
+    <path d="M134 205 L134 212"/>
+    <path d="M150 201 L150 210"/>
+  </g>
+
+  <!-- 头与耳朵：一条连续轮廓，避免接缝 -->
+  <path d="M118 150
+           C 112 134, 115 118, 122 107
+           L 129 62
+           L 158 91
+           C 178 98, 197 110, 208 120
+           C 214 125, 215 131, 208 135
+           C 196 141, 168 143, 146 146
+           C 134 148, 124 150, 118 150 Z"
+        fill="#FFFFFF" stroke="#B9C7D6" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- 内耳 -->
+  <path d="M128 104 L 132 76 L 150 95 Z" fill="#F3D8D2"/>
+
+
+  <!-- 眼睛 -->
+  <circle cx="160" cy="114" r="4.2" fill="#2B2B2B"/>
+  <circle cx="161.4" cy="112.6" r="1.1" fill="#FFFFFF"/>
+
+  <!-- 鼻尖与嘴 -->
+  <ellipse cx="209" cy="130" rx="7.5" ry="6" fill="#2B2B2B"/>
+  <path d="M203 136 C 199 141, 193 142, 189 140" fill="none" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- 围巾（画在头之后，盖住脖子接缝） -->
+  <path d="M118 147 C 136 155, 154 156, 168 150 L 171 162 C 154 168, 132 167, 116 160 Z" fill="#D9662B"/>
+  <path d="M160 161 L 168 188 L 154 191 L 149 165 Z" fill="#C2560E"/>
+</svg>
+
+
+

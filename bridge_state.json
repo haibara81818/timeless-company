@@ -1,0 +1,158 @@
+{
+  "topics": [
+    {
+      "tag": "科技",
+      "title": "特斯拉 FSD 辅助驾驶面向中国大陆开放，售价 6.4 万",
+      "summary": "特斯拉中国官网调整了辅助驾驶产品，保留 6.4 万元的套件。"
+    },
+    {
+      "tag": "教育",
+      "title": "如何评价“全面实行中小学生每天一节体育课”",
+      "summary": "孩子们每天多一节体育课，家长和老师都在讨论。"
+    },
+    {
+      "tag": "趣闻",
+      "title": "中国光学工程学会用「修仙」讲物理，火了之后又叫停",
+      "summary": "把物理讲成修仙小说，年轻人爱看，学会却把项目停了。"
+    },
+    {
+      "tag": "趣闻",
+      "title": "《西游记》里大海是水，龙宫为什么是干的？",
+      "summary": "有人认真讨论：龙宫里要是没水，进出的人衣服怎么晾干。"
+    },
+    {
+      "tag": "文化",
+      "title": "怎么评价电影《欢迎来龙餐馆》",
+      "summary": "一部讲小人物和一顿饭的电影，评价两极。"
+    },
+    {
+      "tag": "科技",
+      "title": "DeepSeek 明确高危领域模型可能停止开源",
+      "summary": "开源模型划了一条新门槛，行业里讨论很多。"
+    }
+  ],
+  "moodHistory": [
+    {
+      "date": "2026-12-05",
+      "level": "平常",
+      "dev": 0.51
+    },
+    {
+      "date": "2026-12-05",
+      "level": "平常",
+      "dev": 0.57
+    },
+    {
+      "date": "2026-12-05",
+      "level": "有点累",
+      "dev": 1.0
+    },
+    {
+      "date": "2026-12-05",
+      "level": "平常",
+      "dev": 0.24
+    },
+    {
+      "date": "2026-12-05",
+      "level": "平常",
+      "dev": 0.02
+    },
+    {
+      "date": "2026-12-05",
+      "level": "平常",
+      "dev": 0.47
+    },
+    {
+      "date": "2026-12-05",
+      "level": "平常",
+      "dev": 0.0
+    }
+  ],
+  "speakQueue": [],
+  "cleanup": 14,
+  "profile": {
+    "name": "",
+    "gender": "男",
+    "age": 72,
+    "hometown": "",
+    "family": "",
+    "likes": [
+      "听戏",
+      "下棋",
+      "聊时政"
+    ],
+    "memories": [
+      {
+        "text": "以前当过兵，睡过上海的大街",
+        "when": "最近"
+      }
+    ],
+    "familyCode": "5qcrbmw8"
+  },
+  "control": {
+    "running": false
+  },
+  "state": {
+    "awake": true,
+    "level": 3,
+    "score": 0.359,
+    "mood": "平常",
+    "last_heard": "",
+    "last_reply": "那咱上阳台闻闻？就站一会儿。",
+    "card": "到阳台上闻闻",
+    "at": 1796487118.8471494,
+    "screenMinutes": 14,
+    "steps": 600,
+    "sedentaryMinutes": 20,
+    "recover": 1.0,
+    "moodDev": null,
+    "moodDate": null,
+    "moodHistory": [
+      {
+        "date": "2026-12-05",
+        "level": "平常",
+        "dev": 0.51
+      },
+      {
+        "date": "2026-12-05",
+        "level": "平常",
+        "dev": 0.57
+      },
+      {
+        "date": "2026-12-05",
+        "level": "有点累",
+        "dev": 1.0
+      },
+      {
+        "date": "2026-12-05",
+        "level": "平常",
+        "dev": 0.24
+      },
+      {
+        "date": "2026-12-05",
+        "level": "平常",
+        "dev": 0.02
+      },
+      {
+        "date": "2026-12-05",
+        "level": "平常",
+        "dev": 0.47
+      },
+      {
+        "date": "2026-12-05",
+        "level": "平常",
+        "dev": 0.0
+      }
+    ]
+  },
+  "inputs": {
+    "steps": 600,
+    "sleepHours": 6.5,
+    "systolic": 135,
+    "familyDays": 1,
+    "outings": 2,
+    "mood": "平常",
+    "screenMinutes": 14,
+    "sedentaryMinutes": 20
+  }
+}

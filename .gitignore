@@ -1,0 +1,27 @@
+# Local Netlify folder
+.netlify
+
+# 依赖
+node_modules/
+desktop/node_modules/
+
+# 打包产物（体积大，放 Releases 或网盘）
+release/
+*.exe
+*.msi
+*.blockmap
+
+# 私密配置
+key.txt
+desktop/key.txt
+.env
+.env.*
+
+# 日志与临时文件
+*.log
+.dsh-office-*/
+_wsdiag/
+
+# 系统文件
+.DS_Store
+Thumbs.db
